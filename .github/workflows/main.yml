@@ -57,7 +57,7 @@ jobs:
     - name: Wait for readiness
       run: |
         for i in $(seq 1 30); do
-          status=$(curl -s -o /dev/null -w "%{http-code}" http://127.0.0.1:8000/data/all || true)
+          status=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8000/data/all || true)
           if [ "$status" = "200" ]; then
             break
           fi
